@@ -1,0 +1,504 @@
+:root {
+    --dark: #191b1a;
+    --gray: #696871;
+    --orange: #FF7143;
+    --blu: #5454D4;
+    --waight: #FFFFFF;
+    --gray--1: #F8F8F8;
+}
+
+/* Нужен для переменных */
+html {
+    scroll-padding: 90px;
+    scroll-behavior: smooth;
+}
+
+/*Нужно чтобы прокрутка по якорям была плавной и шапка не перекрывала контент 
+останавливает прокрутку на 90 пикселей выше целевого блока (не доезжая до него).*/
+
+* {
+    margin: 0;
+    /* Убирает стандартные отступы */
+    padding: 0
+        /* Убирает стандартные отступы */
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+}
+
+.header {
+    position: fixed;
+    width: 100%;
+    background: white;
+    z-index: 1000;
+    padding-block: 30px;
+    /* Отступы сверху и снизу */
+    top: 0;
+}
+
+main {
+    margin-top: 120px;
+    /* Отступ сверху */
+}
+
+[class*="container"] {
+    max-width: 1069px;
+    /* Максимальная ширина контейнера */
+    background-color: white;
+    /* Цвет фона */
+    margin-inline: auto;
+    /* Центрирование контейнера */
+}
+
+.header__nav {
+    display: flex;
+    /* Нужно для того чтобы элементы внутри него были размещены в одну строку */
+    justify-content: space-between;
+    /* Нужен для того чтобы элементы внутри него были равномерно распределены */
+    align-items: center;
+    /* Выравнивание элементов по вертикали */
+
+}
+
+.header__list {
+    display: flex;
+    /* нужен для создания отступов между элементами списка */
+    gap: 49px;
+    /* Gap между элементами списка делает их более отстоящими друг от друга */
+}
+
+ul {
+    list-style: none;
+    /* Убирает стандартные маркеры списка */
+}
+
+a {
+    text-decoration: none;
+    /* Убирает подчеркивание ссылок */
+}
+
+.header__list-link {
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: -0.47px;
+    color: var(--gray);
+}
+
+
+.header__list-link.active {
+    color: var(--dark);
+    /* Это цвет ссылки */
+    border-bottom: 2px solid var(--blu);
+    /* Это подчеркивание со стилем снизу и голубое */
+    padding-bottom: 10px;
+    /* Это отступ снизу */
+    transition: color 0.3s;
+}
+
+/* Псевдо-классы нужны для того чтобы изменять стиль элементов при взаимодействии с ними */
+.header__list-link:hover {
+    color: var(--dark);
+
+}
+
+/* Двойной класс через пробел в HTML, а в CSS через . */
+
+.header__button,
+.hero__buttom {
+    color: var(--waight);
+    font-weight: bold;
+    font-size: 17px;
+    letter-spacing: -0.53px;
+    /* color: white; */
+    padding: 19px 59px;
+    background: var(--orange);
+    border-radius: 10px;
+}
+
+.hero__buttom {
+    color: var(--waight);
+    font-weight: bold;
+    font-size: 17px;
+    letter-spacing: -0.53px;
+    /* color: white; */
+    padding: 19px 59px;
+    border-radius: 10px;
+}
+
+.hero__buttom {
+    background: var(--orange);
+}
+
+/* этот класс настраивает: 
+font-weight - нвужен для того чтобы сделать текст жирным, 
+font-size - нужен для того чтобы задать размер шрифта, 
+letter-spacing - нужен для того чтобы задать интервал между буквами, 
+color - нужен для того чтобы задать цвет текста, 
+padding - нужен для того чтобы задать отступы, 
+background - нужен для того чтобы задать цвет фона */
+
+.header__button:hover,
+.hero__buttom:hover {
+    opacity: 90%;
+}
+
+.hero {
+    padding-block: 70px
+}
+
+.hero__container {
+    position: relative;
+    /* Нужно чтобы делать якорь для absolute*/
+}
+
+.hero__container {
+    position: relative;
+}
+
+/* Нужно чтобы делать  */
+.hero__image {
+    position: absolute;
+    top: 0;
+    right: -75px;
+}
+
+.hero__title {
+    font-size: 80px;
+    font-weight: bold;
+    letter-spacing: -2.5px;
+    line-height: 77px;
+    color: var(--dark);
+}
+
+.hero__desc {
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: -0.63px;
+    line-height: 30px;
+    font-family: "Mulish", sans-serif;
+    color: var(--gray);
+    margin-top: 30px;
+}
+
+.hero__buttoms {
+    margin-top: 50px;
+    display: flex;
+    gap: 50px;
+
+}
+
+.hero__buttom {
+    background: var(--blu);
+}
+
+.hero__content {
+    max-width: 423px;
+    padding-block: 72px;
+}
+
+.companies {
+    padding-block: 30px;
+}
+
+.comapanies__list {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.features {
+    padding-block: 120px;
+}
+
+.features__container {
+    display: flex;
+    /* flex-direction: row; было по умолчанию в рядке, но мы его поменяли на колонку */
+    flex-direction: column;
+    /* вниз в линию прямо */
+    gap: 69px;
+
+
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+}
+
+/* Выстраиваем элементы в ряд, центрируем по вертикали и раскидываем по краям */
+
+.feature__content {
+    display: flex;
+    /* flex-direction: row; было по умолчанию в рядке, но мы его поменяли на колонку */
+    flex-direction: column;
+    gap: 30px;
+    max-width: 459px;
+}
+
+
+.feature__title {
+    font-size: 50px;
+    font-weight: bold;
+    letter-spacing: -1.56px;
+    line-height: 57px;
+    color: var(--dark);
+}
+
+.feature__description {
+    font-family: "Mulish", sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: -0.63px;
+    line-height: 30px;
+    color: var(--gray);
+}
+
+.feature__link {
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: -0.63px;
+    color: var(--blu);
+}
+
+.feature__link:hover {
+    text-decoration: underline;
+
+}
+
+/* Нужно для того чтобы */
+
+.mini-fiatures {
+    padding-block: 32px;
+}
+
+/* .mini-fiatures__container {
+    display: flex;
+    justify-content: space-between;
+    gap: 74px;
+} */
+
+.mini-fiatures__container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 74px;
+
+}
+
+.mini-fiature {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    text-align: center;
+}
+
+.mini-fiature__header {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.mini-fiature__description {
+    font-family: "Mulish", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    line-height: 24px;
+    color: var(--gray);
+}
+
+.mini-fiature__title {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: -0.75px;
+    line-height: 36px;
+    color: var(--dark);
+}
+
+.mini-fiature__image {
+    height: 97px;
+}
+
+.subscription {
+    padding-top: 118px;
+    padding-bottom: 158px;
+}
+
+.subscription__header {
+    display: flex;
+    justify-content: space-between
+}
+
+.subscription__title {
+    font-size: 60px;
+    line-height: 70px;
+    font-weight: bold;
+    letter-spacing: -1.88px;
+}
+
+.subscription__tabs_all {
+    padding-top: 48px;
+}
+
+.subscription__tabs {
+    display: flex;
+    border-block: 5px solid #F7F7FB;
+    border-inline: 6px solid #F7F7FB;
+    border-radius: 10px;
+}
+
+/* ? */
+
+.subscription__tab {
+    border: none;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.5px;
+    background: #F7F7FB;
+    padding: 17px 56px;
+    border-radius: 0px 10px 10px 0px;
+    cursor: pointer;
+}
+
+.subscription__active {
+    border: none;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.5px;
+    background: var(--blu);
+    padding: 17px 56px;
+    border-radius: 10px 0 0 10px;
+    color: #FFFFFF;
+}
+
+.subscription__container {
+    display: flex;
+    flex-direction: column;
+    gap: 82px;
+}
+
+.subscription__plans {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 17px;
+    align-items: center;
+    text-align: center;
+
+}
+
+.subscription__plan {
+    background: var(--gray--1);
+    border-radius: 10px;
+
+}
+
+.subscription__activ-2 {
+    background: var(--orange);
+    border-radius: 10px;
+}
+
+.subscription__plan-title {
+    padding: 34px 0px 22px;
+    color: #696871;
+    font-size: 18px;
+}
+
+
+
+/* Шрифты */
+
+
+.subscription__plan-prise {
+    font-size: 60px;
+}
+
+.subscription__plan-description {
+    padding: 28px 0 36px;
+    font-family: "Mulish", sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: -0.53px;
+    line-height: 50px;
+    color: #696871;
+}
+
+span {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.now__plan-title {
+    color: #FFFFFF;
+}
+
+
+.now__plan-prise {
+    color: #FFFFFF;
+}
+
+.now__plan-description {
+    color: #FFFFFF;
+}
+
+
+
+/* кнопки */
+
+.subscription__plan-buttun {
+    display: inline-flex;
+    background: var(--waight);
+    border-radius: 10px;
+    height: 60px;
+    /* Растягивает кнопку на всю ширину карточки (минус отступы самой карточки) */
+    width: 280px;
+    /* Ограничивает максимальную ширину, чтобы не была слишком широкой */
+    height: 52px;
+    align-items: center;
+    /*горизонталь */
+    justify-content: center;
+    /*вертикаль */
+
+
+    margin-bottom: 27px;
+    font-weight: bold;
+    font-size: 17px;
+    color: var(--blu);
+}
+
+.now__plan-buttun {
+    color: #FFFFFF;
+    background: #9F3919;
+}
+
+
+/* ==========================================================================
+   ШПАРГАЛКА: В ЧЁМ РАЗНИЦА МЕЖДУ FLEX И GRID ДЛЯ 3 ЭЛЕМЕНТОВ
+   ==========================================================================
+
+   1. FLEXBOX (display: flex; justify-content: space-between; gap: 74px;)
+      - Ширина блоков: зависит от текста внутри (один шире, другой уже).
+      - Как расходятся: крайние прижимаются к левому и правому краю,
+        средний встаёт по центру.
+      - Минус: если в карточках разный объём текста, сетка выглядит неровной.
+
+   2. CSS GRID (display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 74px;)
+      - Ширина блоков: СТРОГО ОДИНАКОВАЯ (1fr = 1 равная доля пространства).
+      - Как расходятся: контейнер делится на 3 равные колонки с отступом 74px.
+      - Плюс: карточки всегда ровные, даже если текста в них разное количество.
+   ========================================================================== */
+
+/* Этот псевдо-класс нужен для того чтобы изменять стиль кнопки при наведении, а конкретно изменять её прозрачность */
+
+/* p {
+    color: var(--blu);
+} */
+
+/* 
+.nav__button {
+
+    width: 120px;
+    height: 40px;
+} */
