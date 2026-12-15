@@ -32,7 +32,7 @@ body {
     width: 100%;
     background: white;
     z-index: 1000;
-    padding-block: 30px;
+    padding-block: 10px;
     /* Отступы сверху и снизу */
     top: 0;
 }
@@ -105,30 +105,27 @@ a {
 /* Двойной класс через пробел в HTML, а в CSS через . */
 
 .header__button,
-.hero__buttom {
+.hero__button {
+    display: inline-flex;
+    width: 211px;
+    /* Ограничивает максимальную ширину, чтобы не была слишком широкой */
+    height: 60px;
     color: var(--waight);
     font-weight: bold;
     font-size: 17px;
     letter-spacing: -0.53px;
-    /* color: white; */
-    padding: 19px 59px;
     background: var(--orange);
     border-radius: 10px;
+    align-items: center;
+    /*горизонталь */
+    justify-content: center;
+    /*вертикаль */
 }
 
-.hero__buttom {
-    color: var(--waight);
-    font-weight: bold;
-    font-size: 17px;
-    letter-spacing: -0.53px;
-    /* color: white; */
-    padding: 19px 59px;
-    border-radius: 10px;
+.hero__button {
+    background: var(--blu);
 }
 
-.hero__buttom {
-    background: var(--orange);
-}
 
 /* этот класс настраивает: 
 font-weight - нвужен для того чтобы сделать текст жирным, 
@@ -139,7 +136,7 @@ padding - нужен для того чтобы задать отступы,
 background - нужен для того чтобы задать цвет фона */
 
 .header__button:hover,
-.hero__buttom:hover {
+.hero__button:hover {
     opacity: 90%;
 }
 
@@ -186,10 +183,6 @@ background - нужен для того чтобы задать цвет фон�
     display: flex;
     gap: 50px;
 
-}
-
-.hero__buttom {
-    background: var(--blu);
 }
 
 .hero__content {
@@ -392,12 +385,27 @@ background - нужен для того чтобы задать цвет фон�
 .subscription__plan {
     background: var(--gray--1);
     border-radius: 10px;
+    margin: 0;
+    /* Убирает стандартные отступы */
+    padding: 0;
+    /* Убирает стандартные отступы */
+    width: 330px;
+    /* Ограничивает максимальную ширину, чтобы не была слишком широкой */
+    height: 470px;
+    transition: transform 0.3s ease;
 
 }
 
-.subscription__activ-2 {
+.now__activ-2 {
     background: var(--orange);
-    border-radius: 10px;
+    margin: 0;
+    /* Убирает стандартные отступы */
+    padding: 0;
+    /* Убирает стандартные отступы */
+    width: 376px;
+    /* Ограничивает максимальную ширину, чтобы не была слишком широкой */
+    height: 500px;
+
 }
 
 .subscription__plan-title {
@@ -406,10 +414,11 @@ background - нужен для того чтобы задать цвет фон�
     font-size: 18px;
 }
 
-
+.subscription__plan:hover {
+    transform: scale(1.03);
+}
 
 /* Шрифты */
-
 
 .subscription__plan-prise {
     font-size: 60px;
@@ -443,26 +452,20 @@ span {
     color: #FFFFFF;
 }
 
-
-
 /* кнопки */
 
 .subscription__plan-buttun {
     display: inline-flex;
     background: var(--waight);
     border-radius: 10px;
-    height: 60px;
     /* Растягивает кнопку на всю ширину карточки (минус отступы самой карточки) */
     width: 280px;
     /* Ограничивает максимальную ширину, чтобы не была слишком широкой */
-    height: 52px;
+    height: 60px;
     align-items: center;
     /*горизонталь */
     justify-content: center;
     /*вертикаль */
-
-
-    margin-bottom: 27px;
     font-weight: bold;
     font-size: 17px;
     color: var(--blu);
@@ -471,8 +474,97 @@ span {
 .now__plan-buttun {
     color: #FFFFFF;
     background: #9F3919;
+    width: 305px;
+    /* Ограничивает максимальную ширину, чтобы не была слишком широкой */
+    height: 60px;
 }
 
+.subscription__plan-buttun:hover {
+    opacity: 80%;
+}
+
+.now__plan-title {
+    padding-top: 50px
+}
+
+
+
+@media (max-width: 768px) {
+
+    main {
+        text-align: center;
+    }
+
+    /* Сюда пишем изменения только для планшетов и телефонов */
+    [class*="container"] {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .hero__image {
+        position: static;
+        /* Возвращаем в поток под/над текстом */
+        max-width: 50%;
+        /* Чтобы не распирала экран вширь */
+        height: auto;
+    }
+
+    [class*="content"] {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
+
+    .comapanies__list {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .subscription__plans {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .subscription__header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .feature {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .feature__content {
+        text-align: left;
+    }
+
+    .feature__image {
+        align-self: flex-end;
+        max-width: 50%
+    }
+
+    .feature__image__2 {
+        order: -1
+    }
+
+    .hero__content,
+    .companis__container {
+        display: contents;
+    }
+
+}
 
 /* ==========================================================================
    ШПАРГАЛКА: В ЧЁМ РАЗНИЦА МЕЖДУ FLEX И GRID ДЛЯ 3 ЭЛЕМЕНТОВ
